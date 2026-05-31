@@ -1,0 +1,33 @@
+{
+  "nav": {
+    "home": "Home",
+    "administration": "Administration",
+    "faculty": "Faculty",
+    "students": "Students",
+    "aiTutors": "AI Tutors",
+    "coaching": "Coaching",
+    "resources": "Resources"
+  },
+  "home": {
+    "hero": {
+      "title": "Future-ready AI education built for Maharashtra and NEP 2020.",
+      "description": "Unlock intelligent learning paths, faculty empowerment, and policy-ready dashboards across institutes, students and tutors.",
+      "ctaPrimary": "Explore Platform",
+      "ctaSecondary": "View AI Tutors"
+    },
+    "stats": {
+      "learners": "Live learners",
+      "institutes": "Institutes ready"
+    },
+    "cards": {
+      "governance": "Safe governance",
+      "learning": "NEP-driven learning",
+      "reach": "Multilingual reach"
+    }
+  },
+  "language": {
+    "english": "English",
+    "hindi": "Hindi",
+    "marathi": "Marathi"
+  }
+}

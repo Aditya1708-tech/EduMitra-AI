@@ -1,0 +1,114 @@
+'use client';
+
+import Link from 'next/link';
+import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Menu, X } from 'lucide-react';
+import { useLocale, useTranslations } from 'next-intl';
+import { usePathname } from 'next/navigation';
+import { LanguageSwitcher } from './language-switcher';
+import { ThemeToggle } from '../ui/theme-toggle';
+
+const navItems = [
+  { href: '/', labelKey: 'nav.home' },
+  { href: '/dashboard/admin', labelKey: 'nav.administration' },
+  { href: '/dashboard/faculty', labelKey: 'nav.faculty' },
+  { href: '/dashboard/student', labelKey: 'nav.students' },
+  { href: '/ai-tutors', labelKey: 'nav.aiTutors' },
+  { href: '/coaching-institutes', labelKey: 'nav.coaching' },
+  { href: '/resource-person', labelKey: 'nav.resources' },
+];
+
+export function Navbar() {
+  const [open, setOpen] = useState(false);
+  const locale = useLocale();
+  const t = useTranslations('nav');
+  const pathname = usePathname() || `/${locale}`;
+
+  return (
+    <>
+      <header className="fixed top-0 left-0 right-0 z-50 h-16 border-b border-white/10 bg-slate-950/95 shadow-glass backdrop-blur-xl">
+        <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+          <Link href={`/${locale}`} className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.4em] text-white">
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-500 text-base shadow-lg shadow-sky-500/30">
+              A
+            </span>
+            <span>EduMitra AI</span>
+          </Link>
+
+          <nav className="hidden items-center gap-6 md:flex">
+            {navItems.map((item) => {
+              const href = item.href === '/' ? `/${locale}` : `/${locale}${item.href}`;
+              const isActive = item.href === '/' ? pathname === `/${locale}` : pathname.startsWith(`/${locale}${item.href}`);
+              return (
+                <Link
+                  key={item.href}
+                  href={href}
+                  className={`text-sm px-2 py-1 rounded-lg transition-colors micro-hover ${
+                    isActive ? 'text-white font-semibold bg-slate-800/40' : 'text-slate-200 hover:text-white'
+                  }`}
+                  aria-current={isActive ? 'page' : undefined}
+                >
+                  {t(item.labelKey)}
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="hidden items-center gap-3 md:flex">
+            <LanguageSwitcher />
+            <ThemeToggle />
+          </div>
+
+          <button
+            type="button"
+            className="inline-flex items-center justify-center rounded-full border border-slate-700 bg-slate-950/90 p-2 text-slate-200 transition hover:bg-slate-800 md:hidden"
+            aria-label="Toggle navigation"
+            aria-expanded={open}
+            onClick={() => setOpen((state) => !state)}
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+
+        <AnimatePresence>
+          {open && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              className="overflow-hidden md:hidden"
+            >
+              <div className="space-y-1 border-t border-white/10 bg-slate-950/95 px-4 pb-4 pt-3">
+                {navItems.map((item) => {
+                  const href = item.href === '/' ? `/${locale}` : `/${locale}${item.href}`;
+                  const isActive = item.href === '/' ? pathname === `/${locale}` : pathname.startsWith(`/${locale}${item.href}`);
+                  return (
+                    <Link
+                      key={item.href}
+                      href={href}
+                      className={`block rounded-3xl px-4 py-3 text-sm font-medium transition ${
+                        isActive ? 'text-white bg-slate-800/40' : 'text-slate-200 hover:bg-slate-900 hover:text-white'
+                      }`}
+                      onClick={() => setOpen(false)}
+                      aria-current={isActive ? 'page' : undefined}
+                    >
+                      {t(item.labelKey)}
+                    </Link>
+                  );
+                })}
+                <div className="mt-3 flex items-center justify-between gap-3">
+                  <LanguageSwitcher />
+                  <ThemeToggle />
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </header>
+
+      {/* spacer to offset fixed header height */}
+      <div className="h-16 md:h-20" aria-hidden />
+    </>
+  );
+}
